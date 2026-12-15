@@ -1,0 +1,201 @@
+{
+  "total_alerts": 37,
+  "incident_count": 4,
+  "by_priority": {
+    "P1": 1,
+    "P2": 1,
+    "P3": 0,
+    "P4": 2
+  },
+  "incidents": [
+    {
+      "id": "INC-001",
+      "priority": "P1",
+      "score": 120,
+      "reasons": [
+        "max severity critical (+40)",
+        "5 attack stages: initial-access > execution > persistence > lateral-movement > exfiltration (+40)",
+        "late-stage activity: exfiltration, lateral-movement (+15)",
+        "5 distinct rules (+15)",
+        "2 hosts involved (+10)"
+      ],
+      "start": "2026-03-02T09:02:00+00:00",
+      "end": "2026-03-02T09:40:00+00:00",
+      "alert_count": 5,
+      "max_severity": "critical",
+      "tactics": [
+        "initial-access",
+        "execution",
+        "persistence",
+        "lateral-movement",
+        "exfiltration"
+      ],
+      "rules": [
+        "Encoded PowerShell command",
+        "Large upload to rare external IP",
+        "Malicious attachment opened",
+        "PsExec remote service install",
+        "Scheduled task created"
+      ],
+      "hosts": [
+        "SRV-DB-02",
+        "WS-FIN-07"
+      ],
+      "users": [
+        "r.mehta"
+      ],
+      "src_ips": [],
+      "dst_ips": [
+        "10.0.5.20",
+        "203.0.113.50"
+      ],
+      "summary": "P1 INC-001: 5 alert(s) over 38 min, max severity critical. Stages seen: initial-access > execution > persistence > lateral-movement > exfiltration. Rules: Encoded PowerShell command, Large upload to rare external IP, Malicious attachment opened, PsExec remote service install and 1 more. Involves hosts SRV-DB-02, WS-FIN-07; users r.mehta; destination IPs 10.0.5.20, 203.0.113.50. Next: estimate data volume and destination, and start the data-loss process; then isolate the source host and check the target hosts.",
+      "summary_source": "template",
+      "alert_ids": [
+        "edr-001",
+        "edr-002",
+        "edr-003",
+        "edr-004",
+        "edr-005"
+      ]
+    },
+    {
+      "id": "INC-003",
+      "priority": "P2",
+      "score": 50,
+      "reasons": [
+        "max severity high (+30)",
+        "2 attack stages: initial-access > credential-access (+10)",
+        "2 distinct rules (+5)",
+        "burst of 25 alerts (+5)"
+      ],
+      "start": "2026-03-02T10:00:00+00:00",
+      "end": "2026-03-02T10:10:00+00:00",
+      "alert_count": 25,
+      "max_severity": "high",
+      "tactics": [
+        "initial-access",
+        "credential-access"
+      ],
+      "rules": [
+        "Failed VPN login",
+        "Suspicious login after failures"
+      ],
+      "hosts": [
+        "VPN-GW-01"
+      ],
+      "users": [
+        "a.shah",
+        "b.rao",
+        "c.das",
+        "d.nair",
+        "e.khan",
+        "f.gill",
+        "g.roy"
+      ],
+      "src_ips": [
+        "198.51.100.23"
+      ],
+      "dst_ips": [],
+      "summary": "P2 INC-003: 25 alert(s) over 10 min, max severity high. Stages seen: initial-access > credential-access. Rules: Failed VPN login, Suspicious login after failures. Involves hosts VPN-GW-01; users a.shah, b.rao, c.das, d.nair and 3 more; source IPs 198.51.100.23. Next: reset the affected credentials and check for successful logins; then check the user's mailbox and sign-in history.",
+      "summary_source": "template",
+      "alert_ids": [
+        "vpn-000",
+        "vpn-001",
+        "vpn-002",
+        "vpn-003",
+        "vpn-004",
+        "vpn-005",
+        "vpn-006",
+        "vpn-007",
+        "vpn-008",
+        "vpn-009",
+        "vpn-010",
+        "vpn-011",
+        "vpn-012",
+        "vpn-013",
+        "vpn-014",
+        "vpn-015",
+        "vpn-016",
+        "vpn-017",
+        "vpn-018",
+        "vpn-019",
+        "vpn-020",
+        "vpn-021",
+        "vpn-022",
+        "vpn-023",
+        "vpn-ok"
+      ]
+    },
+    {
+      "id": "INC-004",
+      "priority": "P4",
+      "score": 5,
+      "reasons": [
+        "max severity low (+5)"
+      ],
+      "start": "2026-03-02T11:00:00+00:00",
+      "end": "2026-03-02T11:05:00+00:00",
+      "alert_count": 6,
+      "max_severity": "low",
+      "tactics": [
+        "reconnaissance"
+      ],
+      "rules": [
+        "ET SCAN Nmap SYN scan"
+      ],
+      "hosts": [],
+      "users": [],
+      "src_ips": [
+        "10.0.0.5"
+      ],
+      "dst_ips": [
+        "10.0.3.10",
+        "10.0.3.11",
+        "10.0.3.12",
+        "10.0.3.13",
+        "10.0.3.14",
+        "10.0.3.15"
+      ],
+      "summary": "P4 INC-004: 6 alert(s) over 5 min, max severity low. Stages seen: reconnaissance. Rules: ET SCAN Nmap SYN scan. Involves source IPs 10.0.0.5; destination IPs 10.0.3.10, 10.0.3.11, 10.0.3.12, 10.0.3.13 and 2 more. Next: confirm the scan source is not an approved scanner.",
+      "summary_source": "template",
+      "alert_ids": [
+        "a-d6bbd51c5d",
+        "a-47fb0ccd30",
+        "a-430464d2a7",
+        "a-96d86c5536",
+        "a-4f0f20c786",
+        "a-30fe8b4239"
+      ]
+    },
+    {
+      "id": "INC-002",
+      "priority": "P4",
+      "score": 0,
+      "reasons": [
+        "max severity info (+0)"
+      ],
+      "start": "2026-03-02T09:45:00+00:00",
+      "end": "2026-03-02T09:45:00+00:00",
+      "alert_count": 1,
+      "max_severity": "info",
+      "tactics": [],
+      "rules": [
+        "USB device connected"
+      ],
+      "hosts": [
+        "HR-LT-03"
+      ],
+      "users": [
+        "k.iyer"
+      ],
+      "src_ips": [],
+      "dst_ips": [],
+      "summary": "P4 INC-002: 1 alert(s) over 1 min, max severity info. Rules: USB device connected. Involves hosts HR-LT-03; users k.iyer.",
+      "summary_source": "template",
+      "alert_ids": [
+        "edr-006"
+      ]
+    }
+  ]
+}
