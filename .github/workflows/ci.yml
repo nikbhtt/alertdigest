@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Sample run end to end
+        run: |
+          python -m alertdigest.samples /tmp/samples
+          set +e
+          alertdigest /tmp/samples/*.json* --json /tmp/r.json --fail-on P1
+          code=$?
+          set -e
+          test "$code" -eq 2
+          python -c "import json; d=json.load(open('/tmp/r.json')); assert d['total_alerts']==37 and d['by_priority']['P1']==1, d['by_priority']; print(d['by_priority'])"
