@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alertdigest"
+version = "0.1.0"
+description = "Group raw security alerts into ranked incidents with grounded analyst summaries."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nikhil Bhatt" }]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+alertdigest = "alertdigest.cli:main"
+
+[tool.setuptools]
+packages = ["alertdigest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
